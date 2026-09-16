@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Newspaper Kiosk Display</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+            background-color: #000000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: none; /* Hides cursor for clean kiosk presentation */
+        }
+        .kiosk-image {
+            width: 100vw;
+            height: 100vh;
+            object-fit: contain;
+            opacity: 0;
+            position: absolute;
+            transition: opacity 1.5s ease-in-out; /* Smooth cross-fade */
+        }
+        .active {
+            opacity: 1;
+            position: relative;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Target frames dynamically updated via JavaScript below -->
+    <img id="nyt-frame" class="kiosk-image active" alt="The New York Times">
+    <img id="wsj-frame" class="kiosk-image" alt="The Wall Street Journal">
+
+    <script>
+        function updatePaperUrls() {
+            const today = new Date();
+            const yyyy = today.getFullYear();
+            // Months and Days must be padded with a leading zero if single digits
+            const mm = String(today.getMonth() + 1).padStart(2, '0');
+            const dd = String(today.getDate()).padStart(2, '0');
+
+            const baseUrl = `https://kiosko.net{yyyy}/${mm}/${dd}/us`;
+            
+            // Apply working paths directly to the elements
+            document.getElementById('nyt-frame').src = `${baseUrl}/newyork_times.750.jpg`;
+            document.getElementById('wsj-frame').src = `${baseUrl}/wsj.750.jpg`;
+        }
+
+        // Initialize URLs on load
+        updatePaperUrls();
+
+        const nyt = document.getElementById('nyt-frame');
+        const wsj = document.getElementById('wsj-frame');
+        
+        // Interval 1: Alternates papers on a 60-second layout swap
+        setInterval(() => {
+            if (nyt.classList.contains('active')) {
+                nyt.classList.remove('active');
+                wsj.classList.add('active');
+            } else {
+                wsj.classList.add('active');
+                nyt.classList.remove('active');
+            }
+        }, 60000);
+
+        // Interval 2: Hard refreshes the kiosk frame every 4 hours to catch the next calendar day
+        setInterval(() => {
+            window.location.reload();
+        }, 14400000);
+    </script>
+</body>
+</html>
