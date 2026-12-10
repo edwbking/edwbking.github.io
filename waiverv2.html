@@ -4,22 +4,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#173b32">
 <title>Wedgworth Farms Waiver</title>
 
 <style>
+* {
+  box-sizing: border-box;
+}
+
 body {
   font-family: Arial, sans-serif;
   background: #f2f5f3;
   color: #17231f;
   margin: 0;
-  padding: 15px;
-}
-
-header {
-  background: #173b32;
-  color: white;
-  padding: 20px;
-  border-radius: 12px;
+  padding: 12px;
+  line-height: 1.5;
 }
 
 .container {
@@ -27,44 +26,87 @@ header {
   margin: auto;
 }
 
+header {
+  background: #173b32;
+  color: white;
+  padding: 22px;
+  border-radius: 12px;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 23px;
+}
+
+header p {
+  margin-bottom: 0;
+}
+
 .card {
   background: white;
   padding: 18px;
   margin: 15px 0;
   border-radius: 12px;
+  box-shadow: 0 2px 6px #0000000d;
 }
 
 h2 {
   color: #173b32;
+  font-size: 20px;
+}
+
+h3 {
+  margin-top: 22px;
+}
+
+.legal {
+  font-size: 14px;
 }
 
 label {
   display: block;
   font-weight: bold;
-  margin-top: 12px;
+  margin-top: 13px;
 }
 
 input, textarea {
   width: 100%;
-  box-sizing: border-box;
   padding: 12px;
   margin-top: 5px;
   border: 1px solid #bbb;
   border-radius: 7px;
   font-size: 16px;
+  font-family: inherit;
 }
 
 textarea {
-  min-height: 70px;
+  min-height: 75px;
 }
 
-canvas {
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+@media(min-width:550px) {
+  .grid.two {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .grid.three {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+}
+
+.signature-pad {
   width: 100%;
   height: 170px;
   border: 1px solid #aaa;
-  border-radius: 7px;
-  touch-action: none;
+  border-radius: 8px;
   background: white;
+  touch-action: none;
+  display: block;
 }
 
 button {
@@ -78,168 +120,417 @@ button {
   margin-top: 10px;
 }
 
-button.secondary {
+.secondary {
   background: #68766f;
 }
 
-button.full {
+.full {
   width: 100%;
 }
 
+.minor-option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 17px;
+  cursor: pointer;
+  margin: 0;
+}
+
+.minor-option input {
+  width: 23px;
+  height: 23px;
+  margin: 0;
+  flex-shrink: 0;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.notice {
+  background: #edf4f0;
+  padding: 12px;
+  border-radius: 7px;
+  font-size: 13px;
+}
+
 @media print {
-  body { background: white; }
-  button { display: none; }
-  .card { break-inside: avoid; }
+  body {
+    background: white;
+    padding: 0;
+  }
+
+  header {
+    background: white;
+    color: black;
+    padding: 10px 0;
+  }
+
+  .card {
+    box-shadow: none;
+    padding: 10px 0;
+    margin: 0;
+    break-inside: avoid;
+  }
+
+  button, .notice {
+    display: none !important;
+  }
+
+  input, textarea {
+    border: none;
+    border-bottom: 1px solid #777;
+    border-radius: 0;
+  }
+
+  .signature-pad {
+    height: 120px;
+  }
+
+  .minor-option input {
+    display: inline-block;
+    width: 18px;
+  }
 }
 </style>
 </head>
 
 <body>
+
 <div class="container">
 
 <header>
-<h1>Waiver and Release of Liability</h1>
-<p>Wedgworth Farms, Inc.</p>
+  <h1>Waiver and Release of Liability</h1>
+  <p>Wedgworth Farms, Inc.</p>
 </header>
 
 <div class="card">
-<h2>Waiver Terms</h2>
+  <div class="notice">
+    Please carefully read this waiver before completing and signing.
+    All required information should be completed before submitting.
+  </div>
+</div>
+
+<!-- WAIVER TERMS -->
+
+<div class="card legal">
+
+<h2>Waiver and Release of Liability</h2>
 
 <p><strong>IN CONSIDERATION OF</strong> the risk of injury that exists while participating in ALL ACTIVITIES (hereinafter the "Activity"); and</p>
 
 <p><strong>IN CONSIDERATION OF</strong> my desire to participate in said Activity and being given the right to participate in same;</p>
 
-<p>I HEREBY, for myself, my heirs, executors, administrators, assigns, or personal representatives (hereinafter collectively, "Releasor," "I" or "me", which terms shall also include Releasor's parents or guardian if Releasor is under 18 years of age), knowingly and voluntarily enter into this WAIVER AND RELEASE OF LIABILITY and hereby waive any and all rights, claims or causes of action of any kind arising out of my participation in the Activity.</p>
+<p><strong>I HEREBY</strong>, for myself, my heirs, executors, administrators, assigns, or personal representatives (hereinafter collectively, "Releasor," "I" or "me", which terms shall also include Releasor's parents or guardian if Releasor is under 18 years of age), knowingly and voluntarily enter into this WAIVER AND RELEASE OF LIABILITY and hereby waive any and all rights, claims or causes of action of any kind arising out of my participation in the Activity; and</p>
 
-<p>I HEREBY release and forever discharge WEDGWORTH FARMS, INC., located at 651 NW 9th St, Belle Glade, Florida 33430, their affiliates, managers, members, agents, attorneys, staff, volunteers, heirs, representatives, predecessors, successors and assigns from any physical or psychological injury that I may suffer as a direct result of my participation in the aforementioned Activity.</p>
+<p><strong>I HEREBY release and forever discharge WEDGWORTH FARMS, INC.</strong>, located at 651 NW 9th St, Belle Glade, Florida 33430, their affiliates, managers, members, agents, attorneys, staff, volunteers, heirs, representatives, predecessors, successors and assigns (collectively "Releasees"), from any physical or psychological injury that I may suffer as a direct result of my participation in the aforementioned Activity.</p>
 
-<p>I AM VOLUNTARILY PARTICIPATING IN THE AFOREMENTIONED ACTIVITY AND I AM PARTICIPATING IN THE ACTIVITY ENTIRELY AT MY OWN RISK. I AM AWARE OF THE RISKS ASSOCIATED WITH PARTICIPATING IN THIS ACTIVITY, WHICH MAY INCLUDE PHYSICAL OR PSYCHOLOGICAL INJURY, PAIN, SUFFERING, ILLNESS, DISFIGUREMENT, TEMPORARY OR PERMANENT DISABILITY, ECONOMIC OR EMOTIONAL LOSS, AND DEATH.</p>
+<p><strong>I AM VOLUNTARILY PARTICIPATING IN THE AFOREMENTIONED ACTIVITY AND I AM PARTICIPATING IN THE ACTIVITY ENTIRELY AT MY OWN RISK.</strong> I AM AWARE OF THE RISKS ASSOCIATED WITH PARTICIPATING IN THIS ACTIVITY, WHICH MAY INCLUDE, BUT ARE NOT LIMITED TO: PHYSICAL OR PSYCHOLOGICAL INJURY, PAIN, SUFFERING, ILLNESS, DISFIGUREMENT, TEMPORARY OR PERMANENT DISABILITY (INCLUDING PARALYSIS), ECONOMIC OR EMOTIONAL LOSS, AND DEATH. I UNDERSTAND THAT THESE INJURIES OR OUTCOMES MAY ARISE FROM MY OWN OR OTHERS' NEGLIGENCE, CONDITIONS RELATED TO TRAVEL TO AND FROM THE ACTIVITY, OR FROM CONDITIONS AT THE ACTIVITY LOCATION(S). NONETHELESS, I ASSUME ALL RELATED RISKS, BOTH KNOWN AND UNKNOWN TO ME, OF MY PARTICIPATION IN THIS ACTIVITY.</p>
 
-<p>I FURTHER AGREE to indemnify, defend and hold harmless the Releasees against any and all claims, suits or actions of any kind whatsoever for liability, damages, compensation or otherwise brought by me or anyone on my behalf, including attorney's fees and related costs.</p>
+<p><strong>I FURTHER AGREE</strong> to indemnify, defend and hold harmless the Releasees against any and all claims, suits or actions of any kind whatsoever for liability, damages, compensation or otherwise brought by me or anyone on my behalf, including attorney's fees and any related costs.</p>
 
-<p>I FURTHER ACKNOWLEDGE that Releasees are not responsible for errors, omissions, acts or failures to act of any party or entity conducting a specific event or activity on behalf of Releasees.</p>
+<p><strong>I FURTHER ACKNOWLEDGE</strong> that Releasees are not responsible for errors, omissions, acts or failures to act of any party or entity conducting a specific event or activity on behalf of Releasees. In the event that I should require medical care or treatment, I authorize Wedgworth Farms, Inc. to provide all emergency medical care deemed necessary, including but not limited to, first aid, CPR, the use of AEDs, emergency medical transport, and sharing of medical information with medical personnel. I further agree to assume all costs involved and agree to be financially responsible for any costs incurred as a result of such treatment. I am aware and understand that I should carry my own health insurance.</p>
 
-<p>I agree that this Release shall be governed for all purposes by Florida law.</p>
+<p><strong>I FURTHER ACKNOWLEDGE</strong> that this Activity may involve a test of a person's physical and mental limits and may carry with it the potential for death, serious injury, and property loss. I agree not to participate in the Activity unless I am medically able and properly trained, and I agree to abide by the decision of the Wedgworth Farms, Inc. official or agent, regarding my approval to participate in the Activity.</p>
 
-<p><strong>THIS WAIVER AND RELEASE OF LIABILITY SHALL REMAIN IN EFFECT FOR THE DURATION OF MY PARTICIPATION IN THE ACTIVITY.</strong></p>
+<p><strong>I HEREBY ACKNOWLEDGE THAT I HAVE CAREFULLY READ THIS "WAIVER AND RELEASE" AND FULLY UNDERSTAND THAT IT IS A RELEASE OF LIABILITY.</strong> I EXPRESSLY AGREE TO RELEASE AND DISCHARGE Wedgworth Farms, Inc. AND ALL OF ITS AFFILIATES, MANAGERS, MEMBERS, AGENTS, ATTORNEYS, STAFF, VOLUNTEERS, HEIRS, REPRESENTATIVES, PREDECESSORS, SUCCESSORS AND ASSIGNS, FROM ANY AND ALL CLAIMS OR CAUSES OF ACTION AND I AGREE TO VOLUNTARILY GIVE UP OR WAIVE ANY RIGHT THAT I OTHERWISE HAVE TO BRING A LEGAL ACTION AGAINST Wedgworth Farms, Inc. FOR PERSONAL INJURY OR PROPERTY DAMAGE.</p>
 
-<p>I acknowledge that I have carefully read this waiver and fully understand that it is a release of liability.</p>
+<p>To the extent that statute or case law does not prohibit releases for ordinary negligence, this release is also for such negligence on the part of Wedgworth Farms, Inc., its agents, and employees.</p>
+
+<p>I agree that this Release shall be governed for all purposes by Florida law, without regard to any conflict of law principles. This Release supersedes any and all previous oral or written promises or other agreements.</p>
+
+<p>In the event that any damage to equipment or facilities occurs as a result of my or my family's or my agent's willful actions, neglect or recklessness, I acknowledge and agree to be held liable for any and all costs associated with any such actions of neglect or recklessness.</p>
+
+<p><strong>THIS WAIVER AND RELEASE OF LIABILITY SHALL REMAIN IN EFFECT FOR THE DURATION OF MY PARTICIPATION IN THE ACTIVITY, DURING THIS INITIAL AND ALL SUBSEQUENT EVENTS OF PARTICIPATION.</strong></p>
+
+<p><strong>THIS AGREEMENT</strong> was entered into at arm's-length, without duress or coercion, and is to be interpreted as an agreement between two parties of equal bargaining strength. Both Participant, _________________________ and Wedgworth Farms, Inc. agree that this agreement is clear and unambiguous as to its terms, and that no other evidence shall be used or admitted to alter or explain the terms of this agreement, but that it will be interpreted based on the language in accordance with the purposes for which it is entered into.</p>
+
+<p>In the event that any provision contained within this Release of Liability shall be deemed to be severable or invalid, or if any term, condition, phrase or portion of this agreement shall be determined to be unlawful or otherwise unenforceable, the remainder of this agreement shall remain in full force and effect. If a court should find that any provision of this agreement to be invalid or unenforceable, but that by limiting said provision it would become valid and enforceable, then said provision shall be deemed to be written, construed and enforced as so limited.</p>
+
 </div>
 
+<!-- EMERGENCY CONTACTS -->
+
 <div class="card">
+
 <h2>Emergency Contacts</h2>
 
+<p>In the event of an emergency, please contact the following person(s) in the order presented:</p>
+
+<div class="grid three">
+
+<div>
 <label>Emergency Contact</label>
-<input type="text" placeholder="Contact Name">
-
-<label>Relationship</label>
-<input type="text" placeholder="Relationship">
-
-<label>Telephone</label>
-<input type="tel" placeholder="Phone Number">
+<input type="text" id="emergency1">
 </div>
 
+<div>
+<label>Contact Relationship</label>
+<input type="text" id="relationship1">
+</div>
+
+<div>
+<label>Contact Telephone</label>
+<input type="tel" id="telephone1">
+</div>
+
+<div>
+<label>Emergency Contact 2</label>
+<input type="text" id="emergency2">
+</div>
+
+<div>
+<label>Contact Relationship</label>
+<input type="text" id="relationship2">
+</div>
+
+<div>
+<label>Contact Telephone</label>
+<input type="tel" id="telephone2">
+</div>
+
+</div>
+</div>
+
+<!-- PARTICIPANT INFORMATION -->
+
 <div class="card">
+
 <h2>Participant Information</h2>
 
-<label>Participant's Full Name</label>
-<input type="text" id="participant">
+<p class="legal">
+I, THE UNDERSIGNED PARTICIPANT, AFFIRM THAT I AM OF THE AGE OF 18 YEARS OR OLDER, AND THAT I AM FREELY SIGNING THIS AGREEMENT. I CERTIFY THAT I HAVE READ THIS AGREEMENT, THAT I FULLY UNDERSTAND ITS CONTENT AND THAT THIS RELEASE CANNOT BE MODIFIED ORALLY. I AM AWARE THAT THIS IS A RELEASE OF LIABILITY AND A CONTRACT AND THAT I AM SIGNING IT OF MY OWN FREE WILL.
+</p>
+
+<label>Participant's Name</label>
+<input type="text" id="participantName">
 
 <label>Participant's Address</label>
-<textarea id="address"></textarea>
+<textarea id="participantAddress"></textarea>
 
 <label>Date</label>
-<input type="date" id="date">
+<input type="date" id="participantDate">
 
 <h3>Participant Signature</h3>
-<canvas id="participantSignature"></canvas>
-<button class="secondary" onclick="clearSignature('participantSignature')">Clear Signature</button>
+
+<canvas id="participantSignature" class="signature-pad"></canvas>
+
+<button type="button" class="secondary"
+onclick="clearSignature('participantSignature')">
+Clear Signature
+</button>
+
 </div>
 
+<!-- MINOR CHECKBOX -->
+
 <div class="card">
+
+<label class="minor-option">
+<input type="checkbox" id="isMinor"
+onchange="toggleMinorSection()">
+<span>Participant is under 18 years old (Minor)</span>
+</label>
+
+</div>
+
+<!-- PARENT / GUARDIAN SECTION -->
+
+<div class="card" id="minorSection" hidden>
+
 <h2>Parent / Guardian Waiver for Minors</h2>
 
-<p>I HEREBY CERTIFY that I am the parent or guardian of the participant named above, and do hereby give my consent without reservation to the foregoing on behalf of this individual.</p>
+<p>
+In the event that the participant is under the age of consent (18 years of age), then this release must be signed by a parent or guardian, as follows:
+</p>
+
+<p>
+I HEREBY CERTIFY that I am the parent or guardian of ____________________________, named above, and do hereby give my consent without reservation to the foregoing on behalf of this individual.
+</p>
 
 <label>Parent / Guardian Name</label>
-<input type="text">
+<input type="text" id="guardianName">
 
 <label>Relationship to Minor</label>
-<input type="text">
+<input type="text" id="guardianRelationship">
 
 <label>Date</label>
-<input type="date">
+<input type="date" id="guardianDate">
 
 <h3>Parent / Guardian Signature</h3>
-<canvas id="guardianSignature"></canvas>
-<button class="secondary" onclick="clearSignature('guardianSignature')">Clear Signature</button>
+
+<canvas id="guardianSignature" class="signature-pad"></canvas>
+
+<button type="button" class="secondary"
+onclick="clearSignature('guardianSignature')">
+Clear Signature
+</button>
+
 </div>
 
+<!-- ACTION BUTTONS -->
+
 <div class="card">
-<button class="full" onclick="window.print()">Print / Save PDF</button>
-<button class="full secondary" onclick="location.reload()">Clear Form</button>
+
+<button type="button" class="full"
+onclick="window.print()">
+Print / Save Completed Waiver as PDF
+</button>
+
+<button type="button" class="secondary full"
+onclick="resetForm()">
+Clear Entire Form
+</button>
+
 </div>
 
 </div>
 
 <script>
+
+// SHOW OR HIDE MINOR SECTION
+
+function toggleMinorSection() {
+
+  const checkbox = document.getElementById("isMinor");
+  const section = document.getElementById("minorSection");
+
+  section.hidden = !checkbox.checked;
+
+}
+
+// SIGNATURE PAD
+
+const signaturePads = {};
+
 function setupSignature(id) {
+
   const canvas = document.getElementById(id);
   const ctx = canvas.getContext("2d");
 
+  signaturePads[id] = {
+    canvas: canvas,
+    ctx: ctx,
+    drawing: false
+  };
+
   function resize() {
+
     const ratio = window.devicePixelRatio || 1;
-    canvas.width = canvas.offsetWidth * ratio;
-    canvas.height = 170 * ratio;
+    const rect = canvas.getBoundingClientRect();
+
+    canvas.width = rect.width * ratio;
+    canvas.height = rect.height * ratio;
+
     ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
     ctx.lineWidth = 2;
     ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+    ctx.strokeStyle = "#17231f";
+
   }
 
   resize();
 
-  let drawing = false;
+  function getPosition(e) {
 
-  function position(e) {
     const rect = canvas.getBoundingClientRect();
+
     return {
       x: e.clientX - rect.left,
       y: e.clientY - rect.top
     };
+
   }
 
-  canvas.addEventListener("pointerdown", e => {
+  canvas.addEventListener("pointerdown", function(e) {
+
     e.preventDefault();
+
     canvas.setPointerCapture(e.pointerId);
-    drawing = true;
-    const p = position(e);
+
+    const pos = getPosition(e);
+
+    signaturePads[id].drawing = true;
+
     ctx.beginPath();
-    ctx.moveTo(p.x, p.y);
-  });
-
-  canvas.addEventListener("pointermove", e => {
-    if (!drawing) return;
-    const p = position(e);
-    ctx.lineTo(p.x, p.y);
+    ctx.moveTo(pos.x, pos.y);
+    ctx.lineTo(pos.x + 0.1, pos.y + 0.1);
     ctx.stroke();
+
   });
 
-  canvas.addEventListener("pointerup", () => drawing = false);
-  canvas.addEventListener("pointercancel", () => drawing = false);
+  canvas.addEventListener("pointermove", function(e) {
+
+    if (!signaturePads[id].drawing) return;
+
+    e.preventDefault();
+
+    const pos = getPosition(e);
+
+    ctx.lineTo(pos.x, pos.y);
+    ctx.stroke();
+
+  });
+
+  canvas.addEventListener("pointerup", function() {
+    signaturePads[id].drawing = false;
+  });
+
+  canvas.addEventListener("pointercancel", function() {
+    signaturePads[id].drawing = false;
+  });
+
 }
+
+// CLEAR SIGNATURE
 
 function clearSignature(id) {
-  const canvas = document.getElementById(id);
-  canvas.getContext("2d").clearRect(
-    0, 0, canvas.width, canvas.height
+
+  const pad = signaturePads[id];
+
+  pad.ctx.clearRect(
+    0,
+    0,
+    pad.canvas.width,
+    pad.canvas.height
   );
+
 }
+
+// RESET FORM
+
+function resetForm() {
+
+  if (!confirm("Clear all information and signatures?")) {
+    return;
+  }
+
+  document.querySelectorAll(
+    'input:not([type="checkbox"]), textarea'
+  ).forEach(field => {
+    field.value = "";
+  });
+
+  document.getElementById("isMinor").checked = false;
+
+  toggleMinorSection();
+
+  Object.keys(signaturePads).forEach(clearSignature);
+
+}
+
+// INITIALIZE
 
 setupSignature("participantSignature");
 setupSignature("guardianSignature");
 
-document.getElementById("date").value =
-  new Date().toISOString().split("T")[0];
+const today = new Date().toLocaleDateString("en-CA");
+
+document.getElementById("participantDate").value = today;
+document.getElementById("guardianDate").value = today;
+
 </script>
 
 </body>
