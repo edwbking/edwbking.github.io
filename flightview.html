@@ -14,7 +14,7 @@
     --muted: #6e7684;
     --divider: #1f232b;
     --accent: #f5a623;
-    --mono: "JetBrains Mono", "SF Mono", "Menlo", "Consolas", "Liberation Mono", monospace;
+    --mono: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
   }
 
   * {
@@ -38,21 +38,20 @@
     position: relative;
     width: 100vw;
     height: 100vh;
-    padding: clamp(20px, 5vw, 64px) clamp(24px, 6vw, 84px);
+    padding: clamp(20px, 5vw, 60px) clamp(24px, 6vw, 84px) clamp(14px, 2.5vh, 26px);
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     background: radial-gradient(circle at 20% 20%, #0d1017 0%, #050506 70%);
   }
 
-  /* Top right status & controls */
   .top-bar {
     position: absolute;
     top: clamp(14px, 2.5vw, 28px);
     right: clamp(18px, 3.5vw, 40px);
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 8px;
     z-index: 10;
   }
 
@@ -63,16 +62,17 @@
     display: flex;
     align-items: center;
     gap: 8px;
+    margin-right: 4px;
   }
 
   .live-dot {
     width: 7px;
     height: 7px;
     border-radius: 50%;
-    background: #2ecc71;
-    box-shadow: 0 0 8px #2ecc71;
+    background: var(--accent);
+    box-shadow: 0 0 8px var(--accent);
   }
-  .live-dot.stale { background: var(--accent); box-shadow: 0 0 8px var(--accent); }
+  .live-dot.ok { background: #2ecc71; box-shadow: 0 0 8px #2ecc71; }
   .live-dot.err { background: #e74c3c; box-shadow: 0 0 8px #e74c3c; }
 
   .icon-btn {
@@ -93,19 +93,18 @@
     background: rgba(255, 255, 255, 0.1);
   }
 
-  /* Row 1: Logo + Airline / Callsign / Type */
   .header-section {
     display: flex;
     align-items: center;
     gap: clamp(18px, 3.5vw, 44px);
-    margin-top: clamp(12px, 2vh, 32px);
+    margin-top: clamp(16px, 2.5vh, 36px);
   }
 
   .logo-box {
     width: clamp(82px, 13vw, 148px);
     height: clamp(82px, 13vw, 148px);
     border-radius: clamp(14px, 2vw, 24px);
-    background: #ffffff;
+    background: #102a54;
     border: 2px solid rgba(255, 255, 255, 0.85);
     display: flex;
     align-items: center;
@@ -115,23 +114,25 @@
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
   }
 
-  .logo-box img {
-    width: 86%;
-    height: 86%;
-    object-fit: contain;
-  }
-
   .logo-fallback {
     width: 100%;
     height: 100%;
     display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
     font-weight: 700;
-    font-size: clamp(24px, 4vw, 46px);
+    font-size: clamp(24px, 3.8vw, 44px);
     color: #ffffff;
     background: linear-gradient(135deg, #153e75, #0a1f3d);
-    letter-spacing: 0.05em;
+    letter-spacing: 0.06em;
+  }
+
+  .logo-sub {
+    font-size: clamp(9px, 0.9vw, 11px);
+    opacity: 0.78;
+    margin-top: 2px;
+    letter-spacing: 0.14em;
   }
 
   .identity {
@@ -163,7 +164,6 @@
     letter-spacing: 0.06em;
   }
 
-  /* Row 2: Origin -> Destination */
   .route-section {
     display: grid;
     grid-template-columns: 1fr auto 1fr;
@@ -205,7 +205,6 @@
     padding-bottom: 2px;
   }
 
-  /* Row 3: 6-Column Telemetry Footer */
   .telemetry-grid {
     display: grid;
     grid-template-columns: repeat(6, 1fr);
@@ -244,7 +243,16 @@
     text-overflow: ellipsis;
   }
 
-  /* Settings Drawer */
+  .status-line {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 10px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    letter-spacing: 0.04em;
+  }
+
   .modal-backdrop {
     position: fixed;
     inset: 0;
@@ -267,7 +275,7 @@
     max-width: 440px;
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 14px;
   }
 
   .modal h2 {
@@ -333,7 +341,6 @@
     font-weight: 700;
   }
 
-  /* Responsive tweak for small portrait phones */
   @media (max-width: 640px) {
     .route-section {
       grid-template-columns: 1fr;
@@ -359,28 +366,27 @@
     </div>
     <button class="icon-btn" id="prevBtn" title="Previous Flight">&lt;</button>
     <button class="icon-btn" id="nextBtn" title="Next Flight">&gt;</button>
+    <button class="icon-btn" id="syncBtn" title="Refresh Now">SYNC</button>
     <button class="icon-btn" id="wakeBtn" title="Keep Screen Awake">WAKE</button>
     <button class="icon-btn" id="fsBtn" title="Full Screen">FULL</button>
-    <button class="icon-btn" id="cfgBtn" title="Location & Radius">SET</button>
+    <button class="icon-btn" id="cfgBtn" title="Settings">SET</button>
   </div>
 
-  <!-- Top Section -->
   <div class="header-section">
     <div class="logo-box" id="logoBox">
-      <div class="logo-fallback" id="logoFallback">✈️</div>
+      <div class="logo-fallback" id="logoFallback">--</div>
     </div>
-    
-      <div class="airline-name" id="airlineName">Scanning Local Sky...</div>
+    <div class="identity">
+      <div class="airline-name" id="airlineName">Connecting to Live ADS-B...</div>
       <div class="flight-number" id="flightNumber">---</div>
       <div class="aircraft-type" id="aircraftType">----</div>
     </div>
   </div>
 
-  <!-- Middle Route Section -->
   <div class="route-section">
     <div class="airport-block">
       <div class="airport-meta">FROM &middot; <span class="code" id="originCode">---</span></div>
-      <div class="airport-name" id="originName">Waiting for ADS-B</div>
+      <div class="airport-name" id="originName">Waiting for live feed</div>
     </div>
     <div class="route-arrow">&gt;</div>
     <div class="airport-block">
@@ -389,401 +395,485 @@
     </div>
   </div>
 
-  <!-- Bottom 6-Column Telemetry Bar -->
-  <div class="telemetry-grid">
-    <div class="stat-cell">
-      <div class="stat-label">Altitude</div>
-      <div class="stat-value" id="statAlt">---</div>
+  <div>
+    <div class="telemetry-grid">
+      <div class="stat-cell">
+        <div class="stat-label">Altitude</div>
+        <div class="stat-value" id="statAlt">---</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-label">Speed</div>
+        <div class="stat-value" id="statSpd">---</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-label">Heading</div>
+        <div class="stat-value" id="statHdg">---</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-label">Vertical Rate</div>
+        <div class="stat-value" id="statVrate">---</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-label">Registration</div>
+        <div class="stat-value" id="statReg">---</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-label">Distance</div>
+        <div class="stat-value" id="statDist">---</div>
+      </div>
     </div>
-    <div class="stat-cell">
-      <div class="stat-label">Speed</div>
-      <div class="stat-value" id="statSpd">---</div>
+    <div class="status-line" id="statusLine">Initializing live ADS-B query...</div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="modalBackdrop">
+  <div class="modal">
+    <h2>Display Settings</h2>
+    <div class="field-row">
+      <div class="field">
+        <label for="inpLat">Latitude</label>
+        <input id="inpLat" type="number" step="0.0001" />
+      </div>
+      <div class="field">
+        <label for="inpLon">Longitude</label>
+        <input id="inpLon" type="number" step="0.0001" />
+      </div>
     </div>
-    <div class="stat-cell">
-      <div class="stat-label">Heading</div>
-      <div class="stat-value" id="statHdg">---</div>
+    <div class="field-row">
+      <div class="field">
+        <label for="inpRadius">Radius (Miles)</label>
+        <input id="inpRadius" type="number" min="5" max="150" />
+      </div>
+      <div class="field">
+        <label for="inpCycle">Cycle (Seconds)</label>
+        <input id="inpCycle" type="number" min="5" max="120" />
+      </div>
     </div>
-    <div class="stat-cell">
-      <div class="stat-label">Vertical Rate</div>
-      <div class="stat-value" id="statVrate">---</div>
+    <div class="field">
+      <label for="inpFilter">Filter</label>
+      <select id="inpFilter">
+        <option value="airborne">Airborne Aircraft Only</option>
+        <option value="commercial">Commercial Callsigns Only</option>
+        <option value="all">All Transponders (Incl. Ground)</option>
+      </select>
     </div>
-    <div class="stat-cell">
-      <div class="stat-label">Registration</div>
-      <div class="stat-value" id="statReg">---</div>
+    <div class="field">
+      <label for="inpApiKey">Optional API Key (adsb.lol / avioadsb)</label>
+      <input id="inpApiKey" type="text" placeholder="Leave blank for anonymous tier" />
     </div>
-    <div class="stat-cell">
-      <div class="stat-label">Distance</div>
-      <div class="stat-value" id="statDist">---</div>
-    
-Display Settings
+    <div class="btn-row">
+      <button class="btn" id="gpsBtn" type="button">Use GPS</button>
+      <button class="btn" id="closeModalBtn" type="button">Cancel</button>
+      <button class="btn primary" id="saveCfgBtn" type="button">Save</button>
+    </div>
+  </div>
+</div>
 
-Latitude
-Longitude
-Radius (Miles)
-Cycle (Seconds)
-Filter
-Airborne Aircraft Only
-Commercial Callsigns Only
-All Transponders (Incl. Ground)
-
-
-
-Use Current GPS
-Cancel
-Save
-
-
-// Common ICAO -> Airline Name & IATA dictionary for instant display + fallback
+<script>
 const AIRLINES = {
-AAL: { name: "American Airlines", iata: "AA", color: "#0078D2" },
-UAL: { name: "United Airlines", iata: "UA", color: "#002244" },
-DAL: { name: "Delta Air Lines", iata: "DL", color: "#003366" },
-SWA: { name: "Southwest Airlines", iata: "WN", color: "#304CB2" },
-JBU: { name: "JetBlue Airways", iata: "B6", color: "#003876" },
-NKS: { name: "Spirit Airlines", iata: "NK", color: "#F9D616" },
-FFT: { name: "Frontier Airlines", iata: "F9", color: "#006643" },
-ASA: { name: "Alaska Airlines", iata: "AS", color: "#01426A" },
-AAY: { name: "Allegiant Air", iata: "G4", color: "#F58220" },
-BXY: { name: "Breeze Airways", iata: "MX", color: "#005596" },
-ACA: { name: "Air Canada", iata: "AC", color: "#D81E05" },
-WJA: { name: "WestJet", iata: "WS", color: "#00A19C" },
-BAW: { name: "British Airways", iata: "BA", color: "#075AAA" },
-AFR: { name: "Air France", iata: "AF", color: "#002157" },
-KLM: { name: "KLM Royal Dutch Airlines", iata: "KL", color: "#00A1DE" },
-DLH: { name: "Lufthansa", iata: "LH", color: "#05164D" },
-UAE: { name: "Emirates", iata: "EK", color: "#D71921" },
-QTR: { name: "Qatar Airways", iata: "QR", color: "#5C0632" },
-VIR: { name: "Virgin Atlantic", iata: "VS", color: "#E10A0A" },
-IBE: { name: "Iberia", iata: "IB", color: "#D7192D" },
-AVA: { name: "Avianca", iata: "AV", color: "#DA291C" },
-CMP: { name: "Copa Airlines", iata: "CM", color: "#00529B" },
-AMX: { name: "Aeromexico", iata: "AM", color: "#0B2343" },
-AZU: { name: "Azul Brazilian Airlines", iata: "AD", color: "#0038A8" },
-TAM: { name: "LATAM Airlines", iata: "LA", color: "#1B0088" },
-FDX: { name: "FedEx Express", iata: "FX", color: "#4D148C" },
-UPS: { name: "UPS Airlines", iata: "5X", color: "#351C15" },
-EJA: { name: "NetJets", iata: "1I", color: "#1C2B39" },
-LXJ: { name: "Flexjet", iata: "LX", color: "#8B1D41" },
-VJT: { name: "VistaJet", iata: "VJ", color: "#4A4A4A" },
-SKW: { name: "SkyWest Airlines", iata: "OO", color: "#003087" },
-RPA: { name: "Republic Airways", iata: "YX", color: "#002B5C" },
-ENY: { name: "Envoy Air", iata: "MQ", color: "#00467F" },
-EDV: { name: "Endeavor Air", iata: "9E", color: "#003366" },
-JIA: { name: "PSA Airlines", iata: "OH", color: "#0078D2" },
-JSX: { name: "JSX", iata: "XE", color: "#C8102E" },
-SIL: { name: "Silver Airways", iata: "3M", color: "#005A8B" }
+  AAL: { name: "American Airlines", iata: "AA", color: "#0078D2" },
+  UAL: { name: "United Airlines", iata: "UA", color: "#002244" },
+  DAL: { name: "Delta Air Lines", iata: "DL", color: "#003366" },
+  SWA: { name: "Southwest Airlines", iata: "WN", color: "#304CB2" },
+  JBU: { name: "JetBlue Airways", iata: "B6", color: "#003876" },
+  NKS: { name: "Spirit Airlines", iata: "NK", color: "#9C7A00" },
+  FFT: { name: "Frontier Airlines", iata: "F9", color: "#006643" },
+  ASA: { name: "Alaska Airlines", iata: "AS", color: "#01426A" },
+  AAY: { name: "Allegiant Air", iata: "G4", color: "#C65D00" },
+  BXY: { name: "Breeze Airways", iata: "MX", color: "#005596" },
+  ACA: { name: "Air Canada", iata: "AC", color: "#B81904" },
+  WJA: { name: "WestJet", iata: "WS", color: "#007A78" },
+  BAW: { name: "British Airways", iata: "BA", color: "#075AAA" },
+  AFR: { name: "Air France", iata: "AF", color: "#002157" },
+  KLM: { name: "KLM Royal Dutch Airlines", iata: "KL", color: "#0077B5" },
+  DLH: { name: "Lufthansa", iata: "LH", color: "#05164D" },
+  UAE: { name: "Emirates", iata: "EK", color: "#B5121B" },
+  QTR: { name: "Qatar Airways", iata: "QR", color: "#5C0632" },
+  VIR: { name: "Virgin Atlantic", iata: "VS", color: "#B80D0D" },
+  IBE: { name: "Iberia", iata: "IB", color: "#B51526" },
+  FDX: { name: "FedEx Express", iata: "FX", color: "#4D148C" },
+  UPS: { name: "UPS Airlines", iata: "5X", color: "#351C15" },
+  EJA: { name: "NetJets", iata: "1I", color: "#1C2B39" },
+  SKW: { name: "SkyWest Airlines", iata: "OO", color: "#003087" },
+  RPA: { name: "Republic Airways", iata: "YX", color: "#002B5C" },
+  ENY: { name: "Envoy Air", iata: "MQ", color: "#00467F" },
+  SIL: { name: "Silver Airways", iata: "3M", color: "#005A8B" }
 };
+
 const DEFAULT_CFG = {
-lat: 26.8234,   // Palm Beach / South FL corridor default
-lon: -80.1387,
-radiusMi: 35,
-cycleSec: 12,
-filter: "airborne"
+  lat: 26.8234,
+  lon: -80.1387,
+  radiusMi: 40,
+  cycleSec: 12,
+  filter: "airborne",
+  apiKey: ""
 };
-let cfg = { ...DEFAULT_CFG, ...JSON.parse(localStorage.getItem("flightDisplayCfg") || "{}") };
+
+let cfg = Object.assign({}, DEFAULT_CFG, JSON.parse(localStorage.getItem("flightDisplayCfgV3") || "{}"));
 let flights = [];
 let currentIndex = 0;
 let routeCache = new Map();
-let pollTimer = null;
 let cycleTimer = null;
 let wakeLock = null;
 let wakeVideo = null;
-const el = id => document.getElementById(id);
+
+const el = function(id) { return document.getElementById(id); };
+
+function setStatus(msg, dotState) {
+  el("statusLine").textContent = msg;
+  if (dotState) el("liveDot").className = "live-dot " + dotState;
+}
+
 function haversineMiles(lat1, lon1, lat2, lon2) {
-const toRad = d => (d * Math.PI) / 180;
-const R = 3958.8;
-const dLat = toRad(lat2 - lat1);
-const dLon = toRad(lon2 - lon1);
-const a = Math.sin(dLat / 2) ** 2 +
-Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
-return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+  const toRad = function(d) { return (d * Math.PI) / 180; };
+  const R = 3958.8;
+  const dLat = toRad(lat2 - lat1);
+  const dLon = toRad(lon2 - lon1);
+  const a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+    Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) *
+    Math.sin(dLon / 2) * Math.sin(dLon / 2);
+  return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
 }
+
 function parseCallsign(raw) {
-const cs = (raw || "").trim().toUpperCase();
-const match = cs.match(/^([A-Z]{3})(\d+[A-Z]?)$/);
-if (!match) return { raw: cs, icaoPrefix: null, flightNum: cs };
-const prefix = match[1];
-const num = match[2];
-const info = AIRLINES[prefix];
-return {
-raw: cs,
-icaoPrefix: prefix,
-iataDisplay: info && info.iata ? ${info.iata}${num} : cs,
-airlineName: info ? info.name : null,
-color: info ? info.color : "#183359"
-};
+  const cs = (raw || "").trim().toUpperCase();
+  const match = cs.match(/^([A-Z]{3})(\d+[A-Z]?)$/);
+  if (!match) {
+    return { raw: cs, icaoPrefix: null, iataDisplay: cs, badge: cs.slice(0, 2) || "GA", airlineName: null, color: "#183359" };
+  }
+  const prefix = match[1];
+  const num = match[2];
+  const info = AIRLINES[prefix];
+  return {
+    raw: cs,
+    icaoPrefix: prefix,
+    iataDisplay: info && info.iata ? info.iata + num : cs,
+    badge: info && info.iata ? info.iata : prefix.slice(0, 2),
+    airlineName: info ? info.name : null,
+    color: info ? info.color : "#183359"
+  };
 }
-async function fetchLiveFlights() {
-const radiusNm = Math.max(5, Math.round(cfg.radiusMi * 0.868976));
-const endpoints = [
-https://airplanes.live{cfg.lat.toFixed(4)}/${cfg.lon.toFixed(4)}/${radiusNm},
-https://adsb.lol{cfg.lat.toFixed(4)}/${cfg.lon.toFixed(4)}/${radiusNm}
-];
-let data = null;
-for (const url of endpoints) {
-try {
-const res = await fetch(url, { cache: "no-store" });
-if (res.ok) {
-data = await res.json();
-break;
-}
-} catch (_) {}
-}
-if (!data || !Array.isArray(data.ac)) {
-el("liveDot").className = "live-dot err";
-return;
-}
-el("liveDot").className = "live-dot";
-let list = data.ac
-.filter(a => typeof a.lat === "number" && typeof a.lon === "number")
-.map(a => {
-const distMi = haversineMiles(cfg.lat, cfg.lon, a.lat, a.lon);
-const callsign = (a.flight || "").trim();
-return { ...a, callsign, distMi };
-})
-.filter(a => a.distMi <= cfg.radiusMi);
-if (cfg.filter === "airborne") {
-list = list.filter(a => a.alt_baro && a.alt_baro !== "ground" && Number(a.alt_baro) > 100);
-} else if (cfg.filter === "commercial") {
-list = list.filter(a =>
-a.alt_baro && a.alt_baro !== "ground" && /^[A-Z]{3}\d/.test(a.callsign)
-);
-}
-list.sort((a, b) => a.distMi - b.distMi);
-flights = list.slice(0, 15);
-if (currentIndex >= flights.length) currentIndex = 0;
-renderCurrentFlight();
-}
-async function lookupRoute(callsign, hex) {
-const key = ${callsign}_${hex};
-if (routeCache.has(key)) return routeCache.get(key);
-const result = { airline: null, iataCallsign: null, origin: null, destination: null };
-if (!callsign || !/^[A-Z]{3}\d/.test(callsign)) {
-routeCache.set(key, result);
-return result;
-}
-try {
-const res = await fetch(https://adsbdb.com{encodeURIComponent(callsign)});
-if (res.ok) {
-const json = await res.json();
-const fr = json?.response?.flightroute;
-if (fr) {
-result.airline = fr.airline?.name || null;
-result.iataCallsign = fr.callsign_iata || null;
-result.airlineIcao = fr.airline?.icao || null;
-if (fr.origin) {
-result.origin = {
-code: fr.origin.iata_code || fr.origin.icao_code || "---",
-name: cleanAirportName(fr.origin.name, fr.origin.municipality)
-};
-}
-if (fr.destination) {
-result.destination = {
-code: fr.destination.iata_code || fr.destination.icao_code || "---",
-name: cleanAirportName(fr.destination.name, fr.destination.municipality)
-};
-}
-}
-}
-} catch (_) {}
-routeCache.set(key, result);
-return result;
-}
+
 function cleanAirportName(name, city) {
-if (!name) return city || "Unknown Airport";
-return name
-.replace(/ International Airport$/i, "")
-.replace(/ Regional Airport$/i, "")
-.replace(/ Municipal Airport$/i, "")
-.replace(/ Airport$/i, "")
-.trim();
+  if (!name) return city || "Unknown Airport";
+  return name
+    .replace(/ International Airport$/i, "")
+    .replace(/ Regional Airport$/i, "")
+    .replace(/ Municipal Airport$/i, "")
+    .replace(/ Airport$/i, "")
+    .trim();
 }
-function renderLogo(icaoCode, fallbackText, color) {
-const box = el("logoBox");
-box.innerHTML = "";
-if (!icaoCode) {
-const fb = document.createElement("div");
-fb.className = "logo-fallback";
-fb.style.background = color || "#183359";
-fb.textContent = fallbackText || "GA";
-box.appendChild(fb);
-return;
+
+function renderBadge(badgeText, subText, color) {
+  const box = el("logoBox");
+  const bg = color || "#153e75";
+  box.style.background = bg;
+  box.innerHTML = "";
+  const wrap = document.createElement("div");
+  wrap.className = "logo-fallback";
+  wrap.style.background = "linear-gradient(145deg, " + bg + ", #071226)";
+  wrap.textContent = badgeText || "--";
+  if (subText) {
+    const sub = document.createElement("div");
+    sub.className = "logo-sub";
+    sub.textContent = subText;
+    wrap.appendChild(sub);
+  }
+  box.appendChild(wrap);
 }
-const sources = [
-https://jsdelivr.net{icaoCode}.png,
-https://jsdelivr.net{icaoCode}.png,
-https://jsdelivr.net{icaoCode}.png
-];
-const img = document.createElement("img");
-let idx = 0;
-img.alt = icaoCode;
-img.src = sources[idx];
-img.onerror = () => {
-idx++;
-if (idx < sources.length) {
-img.src = sources[idx];
-} else {
-box.innerHTML = <div class="logo-fallback" style="background:${color || "#183359"}">${icaoCode}</div>;
+
+async function fetchJsonWithTimeout(url, headers, timeoutMs) {
+  const controller = new AbortController();
+  const timer = setTimeout(function() { controller.abort(); }, timeoutMs || 7000);
+  try {
+    const opts = { cache: "no-store", signal: controller.signal };
+    if (headers && Object.keys(headers).length) opts.headers = headers;
+    const res = await fetch(url, opts);
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    return await res.json();
+  } finally {
+    clearTimeout(timer);
+  }
 }
-};
-box.appendChild(img);
+
+async function fetchLiveFlights() {
+  const radiusNm = Math.min(100, Math.max(5, Math.round(cfg.radiusMi * 0.868976)));
+  const latStr = cfg.lat.toFixed(4);
+  const lonStr = cfg.lon.toFixed(4);
+  const keyHeaders = cfg.apiKey ? { "x-api-key": cfg.apiKey } : {};
+
+  const directSources = [
+    { label: "api.adsb.one", url: "https://api.adsb.one/v2/point/" + latStr + "/" + lonStr + "/" + radiusNm, headers: {} },
+    { label: "api.adsb.lol", url: "https://api.adsb.lol/v2/point/" + latStr + "/" + lonStr + "/" + radiusNm, headers: keyHeaders },
+    { label: "avioadsb.org", url: "https://avioadsb.org/v1/point/" + latStr + "/" + lonStr + "/" + radiusNm, headers: keyHeaders },
+    { label: "allorigins -> adsb.one", url: "https://api.allorigins.win/raw?url=" + encodeURIComponent("https://api.adsb.one/v2/point/" + latStr + "/" + lonStr + "/" + radiusNm), headers: {} },
+    { label: "corsproxy -> adsb.lol", url: "https://corsproxy.io/?url=" + encodeURIComponent("https://api.adsb.lol/v2/point/" + latStr + "/" + lonStr + "/" + radiusNm), headers: {} }
+  ];
+
+  let data = null;
+  let usedLabel = "";
+  const errors = [];
+
+  for (let i = 0; i < directSources.length; i++) {
+    const src = directSources[i];
+    try {
+      const json = await fetchJsonWithTimeout(src.url, src.headers, 6500);
+      if (json && Array.isArray(json.ac)) {
+        data = json;
+        usedLabel = src.label;
+        break;
+      }
+      errors.push(src.label + ": invalid payload");
+    } catch (e) {
+      errors.push(src.label + ": " + (e && e.message ? e.message : "blocked"));
+    }
+  }
+
+  if (!data) {
+    flights = [];
+    renderEmptyState("Live ADS-B blocked", errors.join(" | "));
+    setStatus("Feed error: " + errors[0] + " (serve via localhost or add API key in SET)", "err");
+    return;
+  }
+
+  let list = data.ac
+    .filter(function(a) { return typeof a.lat === "number" && typeof a.lon === "number"; })
+    .map(function(a) {
+      return Object.assign({}, a, {
+        callsign: (a.flight || "").trim(),
+        distMi: haversineMiles(cfg.lat, cfg.lon, a.lat, a.lon)
+      });
+    })
+    .filter(function(a) { return a.distMi <= cfg.radiusMi; });
+
+  if (cfg.filter === "airborne") {
+    list = list.filter(function(a) { return a.alt_baro && a.alt_baro !== "ground" && Number(a.alt_baro) > 100; });
+  } else if (cfg.filter === "commercial") {
+    list = list.filter(function(a) { return a.alt_baro && a.alt_baro !== "ground" && /^[A-Z]{3}\d/.test(a.callsign); });
+  }
+
+  list.sort(function(a, b) { return a.distMi - b.distMi; });
+  flights = list.slice(0, 20);
+  if (currentIndex >= flights.length) currentIndex = 0;
+
+  const stamp = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+  setStatus("LIVE via " + usedLabel + " | " + flights.length + " aircraft within " + cfg.radiusMi + " mi of " + latStr + ", " + lonStr + " | Updated " + stamp, "ok");
+
+  if (!flights.length) {
+    renderEmptyState("No Aircraft in Range", "Try increasing Radius or changing Filter in SET");
+    return;
+  }
+  renderCurrentFlight();
 }
+
+function renderEmptyState(title, subtitle) {
+  el("flightCounter").textContent = "0/0";
+  el("airlineName").textContent = title;
+  el("flightNumber").textContent = "---";
+  el("aircraftType").textContent = cfg.radiusMi + " MI RADIUS";
+  el("originCode").textContent = "---";
+  el("originName").textContent = subtitle || "No live matches";
+  el("destCode").textContent = "---";
+  el("destName").textContent = "---";
+  el("statAlt").textContent = "---";
+  el("statSpd").textContent = "---";
+  el("statHdg").textContent = "---";
+  el("statVrate").textContent = "---";
+  el("statReg").textContent = "---";
+  el("statDist").textContent = "---";
+  renderBadge("--", "LIVE", "#111827");
+}
+
+async function lookupRoute(callsign, hex) {
+  const key = callsign + "_" + hex;
+  if (routeCache.has(key)) return routeCache.get(key);
+
+  const result = { airline: null, iataCallsign: null, origin: null, destination: null };
+  if (!callsign || !/^[A-Z]{3}\d/.test(callsign)) {
+    routeCache.set(key, result);
+    return result;
+  }
+
+  try {
+    const json = await fetchJsonWithTimeout("https://api.adsbdb.com/v0/callsign/" + encodeURIComponent(callsign), {}, 5000);
+    const fr = json && json.response && json.response.flightroute;
+    if (fr) {
+      result.airline = fr.airline && fr.airline.name ? fr.airline.name : null;
+      result.iataCallsign = fr.callsign_iata || null;
+      if (fr.origin) {
+        result.origin = {
+          code: fr.origin.iata_code || fr.origin.icao_code || "---",
+          name: cleanAirportName(fr.origin.name, fr.origin.municipality)
+        };
+      }
+      if (fr.destination) {
+        result.destination = {
+          code: fr.destination.iata_code || fr.destination.icao_code || "---",
+          name: cleanAirportName(fr.destination.name, fr.destination.municipality)
+        };
+      }
+    }
+  } catch (_) {}
+
+  routeCache.set(key, result);
+  return result;
+}
+
 async function renderCurrentFlight() {
-if (!flights.length) {
-el("flightCounter").textContent = "0/0";
-el("airlineName").textContent = "No Aircraft in Range";
-el("flightNumber").textContent = "---";
-el("aircraftType").textContent = ${cfg.radiusMi} MI RADIUS;
-el("originCode").textContent = "---";
-el("originName").textContent = "Clear Skies Overhead";
-el("destCode").textContent = "---";
-el("destName").textContent = "---";
-el("statAlt").textContent = "---";
-el("statSpd").textContent = "---";
-el("statHdg").textContent = "---";
-el("statVrate").textContent = "---";
-el("statReg").textContent = "---";
-el("statDist").textContent = "---";
-renderLogo(null, "SKY", "#111827");
-return;
+  if (!flights.length) return;
+  const ac = flights[currentIndex];
+  el("flightCounter").textContent = (currentIndex + 1) + "/" + flights.length;
+
+  const parsed = parseCallsign(ac.callsign);
+  el("airlineName").textContent = parsed.airlineName || ac.ownOp || (parsed.icaoPrefix ? "Operator " + parsed.icaoPrefix : "Private / General Aviation");
+  el("flightNumber").textContent = parsed.iataDisplay || ac.callsign || (ac.r || ac.hex || "---").toUpperCase();
+  el("aircraftType").textContent = (ac.t || "ACF").toUpperCase();
+  renderBadge(parsed.badge, parsed.icaoPrefix || "ADSB", parsed.color);
+
+  const alt = ac.alt_baro === "ground" ? "GND" : (typeof ac.alt_baro === "number" ? ac.alt_baro.toLocaleString() + " FT" : "---");
+  const spd = typeof ac.gs === "number" ? Math.round(ac.gs) + " KTS" : "---";
+  const hdg = typeof ac.track === "number" ? Math.round(ac.track) + "°" : "---";
+  const vr = typeof ac.baro_rate === "number"
+    ? (ac.baro_rate > 0 ? "+" : "") + ac.baro_rate.toLocaleString() + " FT/M"
+    : (typeof ac.geom_rate === "number" ? ac.geom_rate.toLocaleString() + " FT/M" : "0 FT/M");
+
+  el("statAlt").textContent = alt;
+  el("statSpd").textContent = spd;
+  el("statHdg").textContent = hdg;
+  el("statVrate").textContent = vr;
+  el("statReg").textContent = (ac.r || ac.hex || "---").toUpperCase();
+  el("statDist").textContent = ac.distMi.toFixed(1) + " MI";
+
+  el("originCode").textContent = "---";
+  el("originName").textContent = parsed.icaoPrefix ? "Looking up route..." : "Unscheduled / Local";
+  el("destCode").textContent = "---";
+  el("destName").textContent = parsed.icaoPrefix ? "..." : "Direct / VFR";
+
+  const activeHex = ac.hex;
+  const route = await lookupRoute(ac.callsign, ac.hex);
+  if (!flights[currentIndex] || flights[currentIndex].hex !== activeHex) return;
+
+  if (route.airline) el("airlineName").textContent = route.airline;
+  if (route.iataCallsign) el("flightNumber").textContent = route.iataCallsign;
+  if (route.origin && route.destination) {
+    el("originCode").textContent = route.origin.code;
+    el("originName").textContent = route.origin.name;
+    el("destCode").textContent = route.destination.code;
+    el("destName").textContent = route.destination.name;
+  } else {
+    el("originCode").textContent = "N/A";
+    el("originName").textContent = "Route Unlisted";
+    el("destCode").textContent = "N/A";
+    el("destName").textContent = ac.desc || "Live ADS-B Track";
+  }
 }
-const ac = flights[currentIndex];
-const parsed = parseCallsign(ac.callsign);
-el("flightCounter").textContent = ${currentIndex + 1}/${flights.length};
-// Primary instant telemetry
-const displayFlight = parsed.iataDisplay || ac.callsign || (ac.r || ac.hex || "---").toUpperCase();
-el("airlineName").textContent = parsed.airlineName || (ac.ownOp ? ac.ownOp : (parsed.icaoPrefix ? Operator ${parsed.icaoPrefix} : "Private / General Aviation"));
-el("flightNumber").textContent = displayFlight;
-el("aircraftType").textContent = (ac.t || "ACF").toUpperCase();
-renderLogo(parsed.icaoPrefix, (ac.t || "GA").slice(0, 3).toUpperCase(), parsed.color);
-const alt = ac.alt_baro === "ground" ? "GND" : (typeof ac.alt_baro === "number" ? ${ac.alt_baro.toLocaleString()} FT : "---");
-const spd = typeof ac.gs === "number" ? ${Math.round(ac.gs)} KTS : "---";
-const hdg = typeof ac.track === "number" ? ${Math.round(ac.track)}° : "---";
-const vr = typeof ac.baro_rate === "number"
-? ${ac.baro_rate > 0 ? "+" : ""}${ac.baro_rate.toLocaleString()} FT/M
-: (typeof ac.geom_rate === "number" ? ${ac.geom_rate.toLocaleString()} FT/M : "0 FT/M");
-const reg = (ac.r || ac.hex || "---").toUpperCase();
-const dist = ${ac.distMi.toFixed(1)} MI;
-el("statAlt").textContent = alt;
-el("statSpd").textContent = spd;
-el("statHdg").textContent = hdg;
-el("statVrate").textContent = vr;
-el("statReg").textContent = reg;
-el("statDist").textContent = dist;
-// Route lookup
-el("originCode").textContent = "---";
-el("originName").textContent = parsed.icaoPrefix ? "Looking up route..." : "Unscheduled / Local";
-el("destCode").textContent = "---";
-el("destName").textContent = parsed.icaoPrefix ? "..." : "Direct / VFR";
-const activeHex = ac.hex;
-const route = await lookupRoute(ac.callsign, ac.hex);
-// Ensure user hasn't switched flights while awaiting route API
-if (!flights[currentIndex] || flights[currentIndex].hex !== activeHex) return;
-if (route.airline) el("airlineName").textContent = route.airline;
-if (route.iataCallsign) el("flightNumber").textContent = route.iataCallsign;
-if (route.origin && route.destination) {
-el("originCode").textContent = route.origin.code;
-el("originName").textContent = route.origin.name;
-el("destCode").textContent = route.destination.code;
-el("destName").textContent = route.destination.name;
-} else {
-el("originCode").textContent = "N/A";
-el("originName").textContent = "Route Unlisted";
-el("destCode").textContent = "N/A";
-el("destName").textContent = ac.desc || "Live ADS-B Track";
-}
-}
+
 function stepFlight(dir) {
-if (!flights.length) return;
-currentIndex = (currentIndex + dir + flights.length) % flights.length;
-renderCurrentFlight();
-restartCycleTimer();
+  if (!flights.length) return;
+  currentIndex = (currentIndex + dir + flights.length) % flights.length;
+  renderCurrentFlight();
+  restartCycleTimer();
 }
+
 function restartCycleTimer() {
-clearInterval(cycleTimer);
-cycleTimer = setInterval(() => stepFlight(1), Math.max(5, cfg.cycleSec) * 1000);
+  clearInterval(cycleTimer);
+  cycleTimer = setInterval(function() { stepFlight(1); }, Math.max(5, cfg.cycleSec) * 1000);
 }
-// Screen Wake Lock (Native API + silent WebM fallback for older iOS/Android WebViews)
+
 async function toggleWakeLock() {
-const btn = el("wakeBtn");
-if (wakeLock || wakeVideo) {
-if (wakeLock) { await wakeLock.release().catch(() => {}); wakeLock = null; }
-if (wakeVideo) { wakeVideo.pause(); wakeVideo = null; }
-btn.classList.remove("active");
-return;
+  const btn = el("wakeBtn");
+  if (wakeLock || wakeVideo) {
+    if (wakeLock) { await wakeLock.release().catch(function() {}); wakeLock = null; }
+    if (wakeVideo) { wakeVideo.pause(); wakeVideo = null; }
+    btn.classList.remove("active");
+    return;
+  }
+  try {
+    if ("wakeLock" in navigator) {
+      wakeLock = await navigator.wakeLock.request("screen");
+      wakeLock.addEventListener("release", function() { btn.classList.remove("active"); });
+      btn.classList.add("active");
+      return;
+    }
+  } catch (_) {}
+  const canvas = document.createElement("canvas");
+  canvas.width = canvas.height = 2;
+  wakeVideo = document.createElement("video");
+  wakeVideo.muted = true;
+  wakeVideo.loop = true;
+  wakeVideo.playsInline = true;
+  wakeVideo.srcObject = canvas.captureStream(1);
+  await wakeVideo.play().catch(function() {});
+  btn.classList.add("active");
 }
-try {
-if ("wakeLock" in navigator) {
-wakeLock = await navigator.wakeLock.request("screen");
-wakeLock.addEventListener("release", () => btn.classList.remove("active"));
-btn.classList.add("active");
-return;
-}
-} catch (_) {}
-// Fallback tiny silent canvas stream video loop
-const canvas = document.createElement("canvas");
-canvas.width = canvas.height = 2;
-const stream = canvas.captureStream(1);
-wakeVideo = document.createElement("video");
-wakeVideo.muted = true;
-wakeVideo.loop = true;
-wakeVideo.playsInline = true;
-wakeVideo.srcObject = stream;
-await wakeVideo.play().catch(() => {});
-btn.classList.add("active");
-}
+
 function toggleFullScreen() {
-if (!document.fullscreenElement) {
-document.documentElement.requestFullscreen?.();
-el("fsBtn").classList.add("active");
-} else {
-document.exitFullscreen?.();
-el("fsBtn").classList.remove("active");
+  if (!document.fullscreenElement) {
+    if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen();
+    el("fsBtn").classList.add("active");
+  } else {
+    if (document.exitFullscreen) document.exitFullscreen();
+    el("fsBtn").classList.remove("active");
+  }
 }
-}
-// Controls & Settings Modal
-el("prevBtn").onclick = () => stepFlight(-1);
-el("nextBtn").onclick = () => stepFlight(1);
+
+el("prevBtn").onclick = function() { stepFlight(-1); };
+el("nextBtn").onclick = function() { stepFlight(1); };
+el("syncBtn").onclick = function() { fetchLiveFlights(); };
 el("wakeBtn").onclick = toggleWakeLock;
 el("fsBtn").onclick = toggleFullScreen;
-el("cfgBtn").onclick = () => {
-el("inpLat").value = cfg.lat;
-el("inpLon").value = cfg.lon;
-el("inpRadius").value = cfg.radiusMi;
-el("inpCycle").value = cfg.cycleSec;
-el("inpFilter").value = cfg.filter;
-el("modalBackdrop").classList.add("open");
+
+el("cfgBtn").onclick = function() {
+  el("inpLat").value = cfg.lat;
+  el("inpLon").value = cfg.lon;
+  el("inpRadius").value = cfg.radiusMi;
+  el("inpCycle").value = cfg.cycleSec;
+  el("inpFilter").value = cfg.filter;
+  el("inpApiKey").value = cfg.apiKey || "";
+  el("modalBackdrop").classList.add("open");
 };
-el("closeModalBtn").onclick = () => el("modalBackdrop").classList.remove("open");
-el("gpsBtn").onclick = () => {
-if (!navigator.geolocation) return alert("Geolocation is not supported by this browser.");
-navigator.geolocation.getCurrentPosition(
-pos => {
-el("inpLat").value = pos.coords.latitude.toFixed(4);
-el("inpLon").value = pos.coords.longitude.toFixed(4);
-},
-err => alert("GPS lookup failed: " + err.message + " (Note: Browsers require HTTPS or localhost for GPS; otherwise enter coordinates manually.)"),
-{ enableHighAccuracy: true, timeout: 8000 }
-);
+
+el("closeModalBtn").onclick = function() {
+  el("modalBackdrop").classList.remove("open");
 };
-el("saveCfgBtn").onclick = () => {
-cfg.lat = parseFloat(el("inpLat").value) || DEFAULT_CFG.lat;
-cfg.lon = parseFloat(el("inpLon").value) || DEFAULT_CFG.lon;
-cfg.radiusMi = Math.min(150, Math.max(5, parseInt(el("inpRadius").value, 10) || 35));
-cfg.cycleSec = Math.min(120, Math.max(5, parseInt(el("inpCycle").value, 10) || 12));
-cfg.filter = el("inpFilter").value;
-localStorage.setItem("flightDisplayCfg", JSON.stringify(cfg));
-el("modalBackdrop").classList.remove("open");
-currentIndex = 0;
-fetchLiveFlights();
-restartCycleTimer();
+
+el("gpsBtn").onclick = function() {
+  if (!navigator.geolocation) return alert("Geolocation is not supported by this browser.");
+  navigator.geolocation.getCurrentPosition(
+    function(pos) {
+      el("inpLat").value = pos.coords.latitude.toFixed(4);
+      el("inpLon").value = pos.coords.longitude.toFixed(4);
+    },
+    function(err) {
+      alert("GPS lookup failed: " + err.message);
+    },
+    { enableHighAccuracy: true, timeout: 8000 }
+  );
 };
-document.addEventListener("visibilitychange", () => {
-if (document.visibilityState === "visible" && el("wakeBtn").classList.contains("active") && !wakeLock) {
-navigator.wakeLock?.request("screen").then(wl => (wakeLock = wl)).catch(() => {});
-}
+
+el("saveCfgBtn").onclick = function() {
+  cfg.lat = parseFloat(el("inpLat").value) || DEFAULT_CFG.lat;
+  cfg.lon = parseFloat(el("inpLon").value) || DEFAULT_CFG.lon;
+  cfg.radiusMi = Math.min(150, Math.max(5, parseInt(el("inpRadius").value, 10) || 40));
+  cfg.cycleSec = Math.min(120, Math.max(5, parseInt(el("inpCycle").value, 10) || 12));
+  cfg.filter = el("inpFilter").value;
+  cfg.apiKey = (el("inpApiKey").value || "").trim();
+  localStorage.setItem("flightDisplayCfgV3", JSON.stringify(cfg));
+  el("modalBackdrop").classList.remove("open");
+  currentIndex = 0;
+  fetchLiveFlights();
+  restartCycleTimer();
+};
+
+document.addEventListener("visibilitychange", function() {
+  if (document.visibilityState === "visible" && el("wakeBtn").classList.contains("active") && !wakeLock && navigator.wakeLock) {
+    navigator.wakeLock.request("screen").then(function(wl) { wakeLock = wl; }).catch(function() {});
+  }
 });
-// Boot
+
 fetchLiveFlights();
-pollTimer = setInterval(fetchLiveFlights, 15000);
+setInterval(fetchLiveFlights, 15000);
 restartCycleTimer();
+</script>
+</body>
+</html>
